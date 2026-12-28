@@ -6,7 +6,7 @@
 
 **[AI 团队 · 功能预览](#ai-团队)**　你提一次需求，助手拆任务、设计出图、开发写代码、测试独立把关。进度和返工记录在一张看板里查看。
 
-[下载 Windows 安装包](https://github.com/pluscodex888/codex-plusplus-release/releases/latest) · [桌面前端源码](https://github.com/pluscodex888/codex-plusplus-release/tree/frontend) · [服务器助手](https://github.com/pluscodex888/codex-plusplus-release/tree/server-assistant) · [New API](https://github.com/pluscodex888/codex-plusplus-release/tree/new-api) · [CPA](https://github.com/pluscodex888/codex-plusplus-release/tree/cpa)
+[下载 Windows 安装包](https://github.com/pluscodex888/codex-plusplus-release/releases/latest) · [桌面前端源码](https://github.com/pluscodex888/codex-plusplus-release/tree/frontend) · [AI 团队源码](https://github.com/pluscodex888/codex-plusplus-release/tree/ai-team) · [服务器助手](https://github.com/pluscodex888/codex-plusplus-release/tree/server-assistant) · [New API](https://github.com/pluscodex888/codex-plusplus-release/tree/new-api) · [CPA](https://github.com/pluscodex888/codex-plusplus-release/tree/cpa)
 
 ## DeepSeek、GLM、Gemini、Grok、GPT 共用 Codex 工具链
 
@@ -35,6 +35,8 @@
 > 通用摘要保留关键任务信息，并非逐字保存全部历史。可调用的工具取决于模型、接入渠道和本地权限，跨模型续接需要使用支持通用压缩的渠道。
 
 ## AI 团队
+
+**[查看 AI 团队源码](https://github.com/pluscodex888/codex-plusplus-release/tree/ai-team)** · [协作流程](https://github.com/pluscodex888/codex-plusplus-release/tree/ai-team/docs/workflow.md) · [架构与接入](https://github.com/pluscodex888/codex-plusplus-release/tree/ai-team/docs/integration.md) · [本地测试](https://github.com/pluscodex888/codex-plusplus-release/tree/ai-team/docs/testing.md)
 
 **一个会话，带一支 AI 开发团队。** 你说清想做什么，AI 助手负责拆分任务、安排岗位、汇总结果。设计、开发和测试各有分工，你不用在多个聊天窗口之间来回复制需求、转发文件、追问进度。
 
