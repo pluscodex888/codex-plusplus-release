@@ -1,0 +1,11 @@
+# Local template only. Generate your own random access key before starting.
+host: "127.0.0.1"
+port: 8317
+auth-dir: "./auth"
+api-keys: []
+remote-management:
+  allow-remote: false
+  secret-key: ""
+  disable-control-panel: true
+usage-statistics-enabled: false
+request-log: false

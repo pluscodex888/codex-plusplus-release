@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "revision": "2026-10-13.1",
+  "checked_date": "2026-10-13",
+  "timezone": "Asia/Shanghai",
+  "purpose": "Reviewed official model metadata seed for R01; not installed into runtime",
+  "scope": "First verified core model snapshot for the four requested brands; not an exhaustive historical or all-media catalog",
+  "runtime_activated": false,
+  "defaults": {
+    "channel_availability": "unknown",
+    "selectable": false,
+    "auto_publish": false,
+    "auto_enable_routing": false,
+    "price_source": "existing New API exact model pricing; this seed does not modify prices"
+  },
+  "selection_contract": "Official canonical identity or verified channel alias mapping, actual channel availability, compatible task/protocol and configured exact-model price are all required; validate server-side when saving.",
+  "sources": {
+    "xai_models": "https://docs.x.ai/developers/models",
+    "grok46": "https://docs.x.ai/developers/models/grok-4.6",
+    "xai_image2": "https://docs.x.ai/developers/models/grok-imagine-image-2.0",
+    "xai_image": "https://docs.x.ai/developers/models/grok-imagine-image",
+    "xai_video": "https://docs.x.ai/developers/models/grok-imagine-video-1.5",
+    "xai_quality_retirement": "https://docs.x.ai/developers/migration/imagine-image-quality-nov-2",
+    "xai_discovery": "https://docs.x.ai/developers/rest-api-reference/inference/models",
+    "xai_regions": "https://docs.x.ai/developers/advanced-api-usage/regions",
+    "gemini_models": "https://ai.google.dev/gemini-api/docs/models",
+    "gemini_pro": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+    "gemini_discovery": "https://ai.google.dev/api/models",
+    "vertex_discovery": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/publishers.models/list",
+    "vertex_pro": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-1-pro",
+    "vertex_flash": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash",
+    "vertex_image": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/nano-banana-2-1",
+    "deepseek_models": "https://api-docs.deepseek.com/api/list-models/",
+    "deepseek_pricing": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "deepseek_retirement": "https://api-docs.deepseek.com/news/news260424/",
+    "glm_overview": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
+    "glm_flash_cn": "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash",
+    "glm_flash_global": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+    "glm_chat_global": "https://docs.z.ai/api-reference/llm/chat-completion",
+    "glm_image_global": "https://docs.z.ai/api-reference/image/generate-image",
+    "glm_coding_cn": "https://docs.bigmodel.cn/cn/coding-plan/latest-model",
+    "glm_coding_global": "https://docs.z.ai/devpack/latest-model",
+    "glm_errors": "https://docs.bigmodel.cn/cn/api/api-code"
+  },
+  "discovery": [
+    {
+      "platform": "xai_api",
+      "documented_endpoint": "GET {actual_xai_api_root}/models",
+      "source_refs": [
+        "xai_discovery",
+        "xai_regions"
+      ],
+      "scope_note": "Uses actual credential and regional root; global image/video inventory does not prove regional support."
+    },
+    {
+      "platform": "gemini_developer_api",
+      "documented_endpoint": "GET https://generativelanguage.googleapis.com/v1beta/models",
+      "pagination": true,
+      "source_refs": [
+        "gemini_discovery"
+      ],
+      "scope_note": "Preserve supportedGenerationMethods; normalize models/ only by this API contract."
+    },
+    {
+      "platform": "vertex_ai",
+      "documented_endpoint": "GET https://{service-endpoint}/v1beta1/publishers/google/models",
+      "source_refs": [
+        "vertex_discovery"
+      ],
+      "scope_note": "Publisher inventory alone does not prove project IAM, region or account entitlement."
+    },
+    {
+      "platform": "deepseek_api",
+      "documented_endpoint": "GET https://api.deepseek.com/models",
+      "source_refs": [
+        "deepseek_models"
+      ],
+      "scope_note": "Preserve actual channel base URL and credential; catalog response is not a blanket account permission guarantee."
+    },
+    {
+      "platform": "bigmodel_api_and_zai_api",
+      "documented_endpoint": null,
+      "source_refs": [
+        "glm_overview",
+        "glm_chat_global"
+      ],
+      "scope_note": "No public list-models contract confirmed in this review; do not invent /models from protocol compatibility. Use explicit channel config plus verified availability evidence."
+    }
+  ],
+  "unresolved_or_legacy": [
+    {
+      "id": "gemini-3.1-pro",
+      "status": "explicit_channel_alias_mapping_required",
+      "official_candidate": "gemini-3.1-pro-preview",
+      "source_refs": [
+        "gemini_pro"
+      ],
+      "auto_map": false
+    },
+    {
+      "ids": [
+        "deepseek-chat",
+        "deepseek-reasoner"
+      ],
+      "status": "retirement_announced_not_current_seed",
+      "source_refs": [
+        "deepseek_retirement"
+      ]
+    },
+    {
+      "brands": [
+        "openai",
+        "anthropic"
+      ],
+      "status": "not_researched_in_this_four_brand_batch",
+      "note": "Existing models and configuration preserved; this snapshot is not a support denylist."
+    }
+  ],
+  "models": [
+    {
+      "brand": "xai",
+      "id": "grok-4.6",
+      "display_name": "Grok 4.6",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "xai_api"
+      ],
+      "source_refs": [
+        "grok46"
+      ]
+    },
+    {
+      "brand": "xai",
+      "id": "grok-4.7",
+      "display_name": "Grok 4.7",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "xai_api"
+      ],
+      "source_refs": [
+        "xai_models"
+      ]
+    },
+    {
+      "brand": "xai",
+      "id": "grok-imagine-image-2.0",
+      "display_name": "Grok Imagine Image 2.0",
+      "task_class": "image_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "xai_api"
+      ],
+      "source_refs": [
+        "xai_image2"
+      ]
+    },
+    {
+      "brand": "xai",
+      "id": "grok-imagine-image",
+      "display_name": "Grok Imagine Image",
+      "task_class": "image_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "xai_api"
+      ],
+      "source_refs": [
+        "xai_image"
+      ]
+    },
+    {
+      "brand": "xai",
+      "id": "grok-imagine-video-1.5",
+      "display_name": "Grok Imagine Video 1.5",
+      "task_class": "video_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "xai_api"
+      ],
+      "source_refs": [
+        "xai_video"
+      ]
+    },
+    {
+      "brand": "xai",
+      "id": "grok-imagine-image-quality",
+      "display_name": "Grok Imagine Image Quality",
+      "task_class": "image_generation",
+      "official_lifecycle": "retirement_scheduled",
+      "documented_platforms": [
+        "xai_api"
+      ],
+      "source_refs": [
+        "xai_quality_retirement"
+      ],
+      "retirement_date": "2026-11-02",
+      "default_for_new_configuration": false
+    },
+    {
+      "brand": "google",
+      "id": "gemini-3.8-flash",
+      "display_name": "Gemini 3.8 Flash",
+      "task_class": "text_generation",
+      "official_lifecycle": "stable",
+      "documented_platforms": [
+        "gemini_developer_api",
+        "vertex_ai"
+      ],
+      "source_refs": [
+        "gemini_models",
+        "vertex_flash"
+      ]
+    },
+    {
+      "brand": "google",
+      "id": "gemini-3.6-flash",
+      "display_name": "Gemini 3.6 Flash",
+      "task_class": "text_generation",
+      "official_lifecycle": "stable",
+      "documented_platforms": [
+        "gemini_developer_api"
+      ],
+      "source_refs": [
+        "gemini_models"
+      ]
+    },
+    {
+      "brand": "google",
+      "id": "gemini-3.5-flash-lite",
+      "display_name": "Gemini 3.5 Flash-Lite",
+      "task_class": "text_generation",
+      "official_lifecycle": "stable",
+      "documented_platforms": [
+        "gemini_developer_api"
+      ],
+      "source_refs": [
+        "gemini_models"
+      ]
+    },
+    {
+      "brand": "google",
+      "id": "gemini-3.1-flash-lite",
+      "display_name": "Gemini 3.1 Flash-Lite",
+      "task_class": "text_generation",
+      "official_lifecycle": "stable",
+      "documented_platforms": [
+        "gemini_developer_api"
+      ],
+      "source_refs": [
+        "gemini_models"
+      ]
+    },
+    {
+      "brand": "google",
+      "id": "gemini-3.1-pro-preview",
+      "display_name": "Gemini 3.1 Pro",
+      "task_class": "text_generation",
+      "official_lifecycle": "preview",
+      "documented_platforms": [
+        "gemini_developer_api",
+        "vertex_ai"
+      ],
+      "source_refs": [
+        "gemini_pro",
+        "vertex_pro"
+      ],
+      "platform_constraints": {
+        "vertex_ai": {
+          "locations": [
+            "global"
+          ]
+        }
+      }
+    },
+    {
+      "brand": "google",
+      "id": "gemini-3.1-pro-preview-customtools",
+      "display_name": "Gemini 3.1 Pro Custom Tools",
+      "task_class": "text_generation",
+      "official_lifecycle": "preview",
+      "documented_platforms": [
+        "gemini_developer_api",
+        "vertex_ai"
+      ],
+      "source_refs": [
+        "gemini_pro",
+        "vertex_pro"
+      ],
+      "platform_constraints": {
+        "vertex_ai": {
+          "locations": [
+            "global"
+          ],
+          "provisioned_throughput": false
+        }
+      }
+    },
+    {
+      "brand": "google",
+      "id": "gemini-3-flash-preview",
+      "display_name": "Gemini 3 Flash",
+      "task_class": "text_generation",
+      "official_lifecycle": "preview",
+      "documented_platforms": [
+        "gemini_developer_api"
+      ],
+      "source_refs": [
+        "gemini_models"
+      ]
+    },
+    {
+      "brand": "google",
+      "id": "gemini-2.5-pro",
+      "display_name": "Gemini 2.5 Pro",
+      "task_class": "text_generation",
+      "official_lifecycle": "legacy_access_restricted",
+      "documented_platforms": [
+        "gemini_developer_api"
+      ],
+      "source_refs": [
+        "gemini_models"
+      ],
+      "access_note": "Documentation limits these models to prior active users; do not infer a new account is eligible."
+    },
+    {
+      "brand": "google",
+      "id": "gemini-2.5-flash",
+      "display_name": "Gemini 2.5 Flash",
+      "task_class": "text_generation",
+      "official_lifecycle": "legacy_access_restricted",
+      "documented_platforms": [
+        "gemini_developer_api"
+      ],
+      "source_refs": [
+        "gemini_models"
+      ],
+      "access_note": "Documentation limits these models to prior active users; do not infer a new account is eligible."
+    },
+    {
+      "brand": "google",
+      "id": "gemini-2.5-flash-lite",
+      "display_name": "Gemini 2.5 Flash-Lite",
+      "task_class": "text_generation",
+      "official_lifecycle": "legacy_access_restricted",
+      "documented_platforms": [
+        "gemini_developer_api"
+      ],
+      "source_refs": [
+        "gemini_models"
+      ],
+      "access_note": "Documentation limits these models to prior active users; do not infer a new account is eligible."
+    },
+    {
+      "brand": "google",
+      "id": "gemini-nano-banana-2.1",
+      "display_name": "Nano Banana 2.1",
+      "task_class": "image_generation",
+      "official_lifecycle": "stable",
+      "documented_platforms": [
+        "gemini_developer_api",
+        "vertex_ai"
+      ],
+      "source_refs": [
+        "gemini_models",
+        "vertex_image"
+      ]
+    },
+    {
+      "brand": "google",
+      "id": "gemini-3.1-flash-image",
+      "display_name": "Nano Banana 2",
+      "task_class": "image_generation",
+      "official_lifecycle": "stable",
+      "documented_platforms": [
+        "gemini_developer_api"
+      ],
+      "source_refs": [
+        "gemini_models"
+      ]
+    },
+    {
+      "brand": "google",
+      "id": "gemini-3.1-flash-lite-image",
+      "display_name": "Nano Banana 2 Lite",
+      "task_class": "image_generation",
+      "official_lifecycle": "stable",
+      "documented_platforms": [
+        "gemini_developer_api"
+      ],
+      "source_refs": [
+        "gemini_models"
+      ]
+    },
+    {
+      "brand": "google",
+      "id": "gemini-3-pro-image",
+      "display_name": "Nano Banana Pro",
+      "task_class": "image_generation",
+      "official_lifecycle": "stable",
+      "documented_platforms": [
+        "gemini_developer_api"
+      ],
+      "source_refs": [
+        "gemini_models"
+      ]
+    },
+    {
+      "brand": "google",
+      "id": "gemini-2.5-flash-image",
+      "display_name": "Nano Banana",
+      "task_class": "image_generation",
+      "official_lifecycle": "legacy_access_restricted",
+      "documented_platforms": [
+        "gemini_developer_api"
+      ],
+      "source_refs": [
+        "gemini_models"
+      ]
+    },
+    {
+      "brand": "deepseek",
+      "id": "deepseek-flash",
+      "display_name": "DeepSeek-V4.1-Flash",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "deepseek_api"
+      ],
+      "source_refs": [
+        "deepseek_models",
+        "deepseek_pricing"
+      ],
+      "accepted_input_modalities": [
+        "text",
+        "image"
+      ],
+      "official_aliases": [
+        "deepseek-v4-flash",
+        "deepseek-v4-flash-vision-exp"
+      ],
+      "alias_note": "Legacy retired model names now route to the current Flash model; aliases must not create extra public entries."
+    },
+    {
+      "brand": "deepseek",
+      "id": "deepseek-v4-pro",
+      "display_name": "DeepSeek-V4-Pro",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "deepseek_api"
+      ],
+      "source_refs": [
+        "deepseek_models",
+        "deepseek_pricing"
+      ],
+      "accepted_input_modalities": [
+        "text"
+      ],
+      "documented_version": "DeepSeek-V4-Pro-0813"
+    },
+    {
+      "brand": "zhipu",
+      "id": "glm-5.3",
+      "display_name": "GLM-5.3",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "zai_api",
+        "bigmodel_coding_plan",
+        "zai_coding_plan"
+      ],
+      "source_refs": [
+        "glm_chat_global",
+        "glm_coding_cn",
+        "glm_coding_global"
+      ]
+    },
+    {
+      "brand": "zhipu",
+      "id": "glm-5.3-flash",
+      "display_name": "GLM-5.3-FLASH",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "bigmodel_api",
+        "zai_api",
+        "bigmodel_coding_plan",
+        "zai_coding_plan"
+      ],
+      "source_refs": [
+        "glm_flash_cn",
+        "glm_flash_global"
+      ],
+      "accepted_input_modalities": [
+        "text",
+        "image",
+        "video",
+        "file"
+      ]
+    },
+    {
+      "brand": "zhipu",
+      "id": "glm-5.3-flashx",
+      "display_name": "GLM-5.3-FLASHX",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "bigmodel_api",
+        "zai_api"
+      ],
+      "source_refs": [
+        "glm_flash_cn",
+        "glm_flash_global"
+      ],
+      "accepted_input_modalities": [
+        "text",
+        "image",
+        "video",
+        "file"
+      ],
+      "explicitly_unavailable_platforms": [
+        "bigmodel_coding_plan",
+        "zai_coding_plan"
+      ]
+    },
+    {
+      "brand": "zhipu",
+      "id": "glm-5.2",
+      "display_name": "GLM-5.2",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "zai_api"
+      ],
+      "source_refs": [
+        "glm_chat_global"
+      ],
+      "platform_note": "Exact ID confirmed in international API; domestic overview exists, but do not assume domestic/account entitlement from it."
+    },
+    {
+      "brand": "zhipu",
+      "id": "glm-5.1",
+      "display_name": "GLM-5.1",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "zai_api"
+      ],
+      "source_refs": [
+        "glm_chat_global"
+      ],
+      "platform_note": "Exact ID confirmed in international API; domestic overview exists, but do not assume domestic/account entitlement from it."
+    },
+    {
+      "brand": "zhipu",
+      "id": "glm-5",
+      "display_name": "GLM-5",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "zai_api"
+      ],
+      "source_refs": [
+        "glm_chat_global"
+      ],
+      "platform_note": "Exact ID confirmed in international API; domestic overview exists, but do not assume domestic/account entitlement from it."
+    },
+    {
+      "brand": "zhipu",
+      "id": "glm-4.7",
+      "display_name": "GLM-4.7",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "zai_api"
+      ],
+      "source_refs": [
+        "glm_chat_global"
+      ],
+      "platform_note": "Exact ID confirmed in international API; domestic overview exists, but do not assume domestic/account entitlement from it."
+    },
+    {
+      "brand": "zhipu",
+      "id": "glm-4.6",
+      "display_name": "GLM-4.6",
+      "task_class": "text_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "zai_api"
+      ],
+      "source_refs": [
+        "glm_chat_global"
+      ],
+      "platform_note": "Exact ID confirmed in international API; domestic overview exists, but do not assume domestic/account entitlement from it."
+    },
+    {
+      "brand": "zhipu",
+      "id": "glm-image",
+      "display_name": "GLM-Image",
+      "task_class": "image_generation",
+      "official_lifecycle": "documented_current",
+      "documented_platforms": [
+        "zai_api"
+      ],
+      "source_refs": [
+        "glm_image_global"
+      ]
+    }
+  ]
+}
