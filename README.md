@@ -1,6 +1,16 @@
 # Codex 汉化增强版 · 服务器助手
 
-服务器助手将本机的 app-server 标准输入输出接口转换为带鉴权的 HTTP 和 SSE 服务。它负责请求排队、会话复用、工具回调、上下文压缩和流式输出。此公开版基于 26.1111.21308 分支，使用标准 stdio 通道。
+服务器助手为本机客户端提供带鉴权的 HTTP 接口，支持 SSE 流式输出、请求排队、会话复用、工具回调和上下文压缩。公开版基于 `26.1111.21308` 分支。
+
+## Codex 原生网络库出站方案
+
+**模型请求由本机 Codex CLI 的 `app-server` 通过自带的网络库发往上游。** 服务器助手负责本机接入和会话管理，`stdio` 只用于本机进程间通信。
+
+1. **本机接入**　客户端携带 Bearer 令牌，向服务器助手的 `/v1/responses` 接口提交请求。
+2. **本机通信**　服务器助手通过标准输入输出（`stdio`）与 `app-server` 交换 JSON-RPC 消息，创建或复用会话并发起对话。
+3. **上游出站**　`app-server` 使用 Codex CLI 的登录状态和原生网络库发送模型请求。服务器助手接收返回的事件，再以 JSON 或 SSE 流的形式回复客户端。
+
+相关实现见 [服务入口](service-isolation/src/isolated-service-main.ts)、[stdio 客户端](service-isolation/official-app-server-http-bridge.ts) 和 [响应适配器](service-isolation/official-app-server-responses-adapter.ts)。
 
 ## 运行条件
 
