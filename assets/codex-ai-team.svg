@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="622" viewBox="0 0 1280 622" role="img" aria-labelledby="title desc">
+<title id="title">AI 团队协作示意：给商品加上收藏功能</title>
+<desc id="desc">功能预览。助手拆解需求，设计岗位区分收藏状态，开发岗位保存选择，回归测试岗位检查刷新与取消收藏。商品卡片是示意图。</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffebdb"/><stop offset=".56" stop-color="#fff6ec"/><stop offset="1" stop-color="#fdf2ed"/></linearGradient>
+ <linearGradient id="box" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#ffdcaf"/><stop offset="1" stop-color="#ffa579"/></linearGradient>
+ <linearGradient id="band" x1="0" x2="1" y2=".28"><stop stop-color="#312743"/><stop offset=".45" stop-color="#674965"/><stop offset="1" stop-color="#261e38"/></linearGradient>
+ <linearGradient id="pad" x1=".05" x2=".9" y2="1"><stop stop-color="#64536b"/><stop offset=".42" stop-color="#3a304d"/><stop offset="1" stop-color="#211a32"/></linearGradient>
+ <linearGradient id="metal" x1="0" x2="1" y2=".15"><stop stop-color="#f7a46e"/><stop offset=".3" stop-color="#fff0c1"/><stop offset=".76" stop-color="#ffc589"/><stop offset="1" stop-color="#b76248"/></linearGradient>
+ <g id="cup">
+  <rect x="-12" y="-34" width="19" height="62" rx="9.5" fill="url(#metal)"/>
+  <rect x="-27" y="-16" width="46" height="95" rx="22" fill="url(#pad)"/>
+  <rect x="-25" y="-11" width="16" height="83" rx="8" fill="url(#metal)"/>
+  <rect x="-9" y="-20" width="40" height="101" rx="18" fill="url(#pad)" stroke="#2c233f" stroke-width="2"/>
+  <path d="M-1-11Q12-21 24-9M-1 70Q11 80 23 70" stroke="#96738a" stroke-opacity=".7" stroke-width="2.5" fill="none"/>
+  <path d="M20 0V60" stroke="#171424" stroke-opacity=".58" stroke-width="3" stroke-linecap="round"/>
+ </g>
+ <style>
+ text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#2b253d}
+ .heading{font-size:27px;font-weight:700}
+ .detail{font-size:23px;fill:#524c63}
+ .line{stroke-linecap:round;stroke-linejoin:round;stroke-width:3.3;fill:none}
+ </style>
+</defs>
+<rect x="1" y="1" width="1278" height="620" rx="29" fill="url(#bg)" stroke="#f5d8c8" stroke-width="2"/>
+<g transform="translate(76 56)" stroke="#9b4129" stroke-width="2.9" fill="none" stroke-linecap="round">
+ <circle cy="-7" r="6"/><path d="M-10 11v-3a10 8 0 0120 0v3M-14-10a5 5 0 000 10m28-10a5 5 0 010 10M-15 4q-5 0-5 7M15 4q5 0 5 7"/>
+</g>
+<text x="112" y="64" font-weight="650" font-size="24" style="fill:#9b4129">AI 团队 · 功能预览</text>
+<text x="1214" y="64" font-size="22" text-anchor="end" style="fill:#765950">协作示意 / 商品收藏</text>
+<text x="57" y="139" font-size="50" font-weight="750">你说一句<tspan fill="#a4472d">“给商品加个收藏”</tspan>，团队怎么做？</text>
+<g transform="translate(61 184)">
+ <rect x="5" y="10" width="424" height="375" rx="26" fill="#c5734f" opacity=".13"/>
+ <rect width="424" height="375" rx="26" fill="#fff" stroke="#f1d6c9" stroke-width="2"/>
+ <rect x="14" y="14" width="396" height="262" rx="18" fill="url(#box)"/>
+ <circle cx="205" cy="143" r="115" fill="#ffecd2" fill-opacity=".40"/>
+ <circle cx="204" cy="143" r="100" fill="#ffecd2" fill-opacity=".33"/>
+ <ellipse cx="212" cy="247" rx="83" ry="9" fill="#ab5140" opacity=".19"/>
+ <g transform="translate(205 151) rotate(-13)">
+  <path d="M-93 14V-13C-93-149 93-149 93-13V14" fill="none" stroke="#281e39" stroke-width="29" stroke-linecap="round"/>
+  <path d="M-93 8V-18C-93-150 93-150 93-18V8" fill="none" stroke="url(#band)" stroke-width="22" stroke-linecap="round"/>
+  <path d="M-101-23C-97-153 91-157 101-26" stroke="#a18494" stroke-width="3.2" fill="none" opacity=".78" stroke-linecap="round"/>
+  <path d="M-72-50C-48-109 48-109 72-50" stroke="#21182e" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <g transform="translate(-91 2) rotate(-14)"><use href="#cup"/></g>
+  <g transform="translate(91 2) scale(-1 1) rotate(-14)"><use href="#cup"/></g>
+ </g>
+ <circle cx="365" cy="56" r="29" fill="#fff"/>
+ <path d="M365 73C360 69 347 60 347 51a10 10 0 0118-6 10 10 0 0118 6c0 9-13 18-18 22" fill="#e94d56"/>
+ <text x="27" y="321" class="heading">无线头戴耳机</text>
+ <text x="28" y="351" font-size="20" style="fill:#756776">暮光紫</text>
+ <rect x="278" y="300" width="120" height="47" rx="23.5" fill="#ffeded"/>
+ <text x="338" y="331" font-size="21" text-anchor="middle" font-weight="650" style="fill:#b33748">已收藏</text>
+</g>
+<path d="M575 221V510" stroke="#d9b8a5" stroke-dasharray="4 7" stroke-linecap="round" stroke-width="3"/>
+<g transform="translate(575 219)">
+ <circle r="34" fill="#ffe0c1" stroke="#fff9f4" stroke-width="5"/>
+ <g class="line" stroke="#974923"><rect x="-13" y="-14" width="26" height="29" rx="4"/><path d="m-7-5 3 3 5-6M5-5h3M-7 5l3 3 5-6M5 5h3"/></g>
+</g>
+<g transform="translate(575 314)">
+ <circle r="34" fill="#eadfff" stroke="#fff9f4" stroke-width="5"/>
+ <path d="m-14 14 3-11 18-18 9 9-18 18zM2-10l9 9M-11 3l9 9" stroke="#6d49ad" class="line"/>
+</g>
+<g transform="translate(575 409)">
+ <circle r="34" fill="#dbe8ff" stroke="#fff9f4" stroke-width="5"/>
+ <path d="m-9-8-8 8 8 8M9-8l8 8-8 8M4-13l-8 26" stroke="#315d9d" class="line"/>
+</g>
+<g transform="translate(575 504)">
+ <circle r="34" fill="#d0f0e5" stroke="#fff9f4" stroke-width="5"/>
+ <g stroke="#08765e" class="line"><circle r="15"/><path d="m-8 0 6 6L9-6"/></g>
+</g>
+<g class="heading">
+ <text x="633" y="212">助手拆分任务</text><text x="633" y="307">设计岗位画出两种状态</text>
+ <text x="633" y="402">开发岗位实现收藏逻辑</text><text x="633" y="497">测试岗位独立验证</text>
+</g>
+<g class="detail">
+ <text x="633" y="249">明确哪些商品可以收藏，怎样才算做完。</text>
+ <text x="633" y="344">空心表示未收藏，点亮爱心表示已收藏。</text>
+ <text x="633" y="439">点击保存，再点取消，刷新后读回选择。</text>
+ <text x="633" y="534">检查重复点击、页面刷新和取消后的结果。</text>
+</g>
+</svg>
