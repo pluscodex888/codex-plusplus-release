@@ -1,20 +1,30 @@
-# Codex 汉化增强版｜Windows 版 Codex Desktop 简体中文语言包
+# Codex 汉化增强版｜Windows 桌面汉化与多模型工具链
 
-Windows 版 Codex Desktop 简体中文语言包，一键安装汉化。codex汉化增强版不替代官方 Codex，而是在桌面端补齐中文界面、Codex 中文菜单、国产模型接入、多账号切换、跳过 Codex 官方登录和自动更新能力。
+**换模型，接着做。** 在同一条 Codex 会话里，用 GPT 定位问题，换 DeepSeek 改代码，让 GLM 补测试，再切回 GPT 复核。即使长对话已经压缩，也能沿用之前的任务摘要，不用从头交代需求。
 
-如果你在搜索 Codex 汉化、chatgpt汉化、Codex 中文、Codex Desktop 汉化、Codex 简体中文、Codex 中文语言包、Codex 国产模型接入或 DeepSeek 接入，本项目就是面向 Windows 桌面 Codex 的一站式增强方案。
+[下载 Windows 安装包](https://github.com/pluscodex888/codex-plusplus-release/releases/latest) · [桌面前端源码](https://github.com/pluscodex888/codex-plusplus-release/tree/frontend) · [服务器助手](https://github.com/pluscodex888/codex-plusplus-release/tree/server-assistant) · [New API](https://github.com/pluscodex888/codex-plusplus-release/tree/new-api) · [CPA](https://github.com/pluscodex888/codex-plusplus-release/tree/cpa)
 
-![codex汉化增强版概览](assets/codex-plusplus-overview.svg)
+## DeepSeek、GLM、Gemini、GPT 共用 Codex 工具链
 
-## 关键词
+在熟悉的中文界面里选择模型，就能让它检索项目代码、修改文件、执行命令，再根据工具返回的结果继续排查。换模型后，仍然沿用这套操作方式。
 
-- Codex 汉化、codex汉化、chatgpt汉化、Codex 中文、Codex Desktop 汉化
-- Windows 版 Codex Desktop 简体中文语言包、一键安装汉化
-- Codex 中文菜单、Codex 设置页中文、Codex 插件页中文
-- Codex 国产模型接入、DeepSeek、阿里千问、智谱 GLM
-- Codex 跳过官方登录、API 登录兜底、多账号切换
+![四种模型通过 Codex 工具链检索代码、修改文件、执行命令和读取测试结果的示意图](assets/codex-model-toolchain.svg)
 
-## 主要能力
+## GPT 与国产模型双向切换，保留已压缩的上下文
+
+长任务最怕换完模型，刚确定的限制和已经做过的改动都得再讲一遍。**通用历史上下文压缩**会把任务目标、关键约束、已完成的修改和待验证项整理成可跨模型使用的摘要。从 GPT 切到 DeepSeek、智谱 GLM，或从国产模型切回 GPT，都可以在原会话里接着做。
+
+![GPT 定位问题，DeepSeek 修改逻辑，GLM 补测试，再切回 GPT 复核，共同沿用一份通用压缩摘要](assets/codex-context-handoff.svg)
+
+**例如，修复登录过期后反复跳转的问题。** 你一开始就说过“只改前端，不动登录接口”。当 DeepSeek 改完 `auth.ts`、GLM 补完测试，再切回 GPT 时，直接说“检查多个请求同时过期的情况”就行。它能从摘要里接上之前的约束和进度。
+
+> 通用摘要保留关键任务信息，并非逐字保存全部历史。可调用的工具取决于模型、接入渠道和本地权限，跨模型续接需要使用支持通用压缩的渠道。
+
+## Windows 桌面汉化与增强
+
+一键安装 Codex Desktop 简体中文语言包，覆盖常用菜单、设置和插件页面，还支持国产模型接入、多账号切换、跳过官方登录和自动更新。
+
+![Codex 汉化增强版功能概览](assets/codex-plusplus-overview.svg)
 
 ### Codex 简体中文语言包
 
@@ -34,7 +44,7 @@ Windows 版 Codex Desktop 简体中文语言包，一键安装汉化。codex汉�
 - 支持 DeepSeek、deepseek-v4-pro、阿里千问、智谱 GLM 等国产模型入口。
 - 支持自动拉取服务商可用模型列表，用户优先下拉选择，不需要手动记模型名。
 - 支持模型接入凭据可用性测试、错误原因中文解释和常见解决方式提示。
-- 支持 Codex 原生模型、国产模型和 GPT 5.5 类模型之间快速切换。
+- 可以在同一会话里切换 GPT、DeepSeek、智谱 GLM 等模型，继续使用已压缩的上下文。
 - 支持跳过 Codex 官方登录，直接配置国产模型并开始使用。
 
 ![模型与账号切换](assets/codex-models-accounts.svg)
@@ -69,7 +79,13 @@ GitHub Release 中面向用户的是预编译正式发布资产，配套校验�
 - 模型接入凭据和账号相关数据应本地加密保存。
 - 桌面 Codex 与 VS Code Codex 插件应保持配置隔离，避免互相影响登录态和沙盒设置。
 
+<details>
+<summary>关键词</summary>
+
+Windows 版 Codex Desktop 汉化、Codex 简体中文语言包、Codex 中文菜单、ChatGPT 汉化、国产模型接入、DeepSeek、GLM、Gemini、GPT、千问、工具调用、跨模型切换、通用上下文压缩、API 登录、多账号切换。
+
+</details>
+
 ## 维护方
 
-维护方：AiOpenTool  
-站点：https://aiopentool.com/
+[AiOpenTool](https://aiopentool.com/)

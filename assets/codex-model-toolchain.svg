@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" role="img" aria-labelledby="title desc">
+<title id="title">DeepSeek、GLM、Gemini、GPT 共用 Codex 开发工具</title>
+<desc id="desc">工具调用示意。四个模型接入同一套代码检索、文件修改、命令执行和测试工具。示例展示修复重复跳转的代码差异和测试结果。</desc>
+<defs>
+  <linearGradient id="back" x1="0" y1="1" x2="1" y2="0">
+    <stop stop-color="#0c1e2b"/><stop offset=".57" stop-color="#101c33"/><stop offset="1" stop-color="#192849"/>
+  </linearGradient>
+  <radialGradient id="light"><stop stop-color="#20dbbe" stop-opacity=".16"/><stop offset="1" stop-color="#20dbbe" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wire"><stop stop-color="#78a2d7"/><stop offset=".7" stop-color="#64e8c9"/><stop offset="1" stop-color="#afffea"/></linearGradient>
+  <linearGradient id="button" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b1ffe6"/><stop offset="1" stop-color="#45d7c2"/></linearGradient>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#c6e5ff" fill-opacity=".13"/></pattern>
+  <style>
+   text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#f6faff}
+   .code{font-family:Consolas,"SFMono-Regular","Liberation Mono",monospace;font-size:23px}
+   .name{font-size:29px;font-weight:650}.sub{font-size:21px;fill:#bdcce0}
+   .icon{fill:none;stroke:#94f1da;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+</defs>
+<rect width="1280" height="612" rx="30" fill="url(#back)"/>
+<rect width="1280" height="612" rx="30" fill="url(#dots)"/>
+<ellipse cx="488" cy="332" rx="394" ry="280" fill="url(#light)"/>
+<g transform="translate(64 44)">
+ <path d="M0 2h28M0 12h19M0 22h10" stroke="#88f0d7" stroke-width="5" stroke-linecap="round"/>
+ <text x="46" y="20" style="fill:#9af3de;font-size:23px;font-weight:650;letter-spacing:1px">Codex 汉化增强版</text>
+</g>
+<text x="1216" y="64" text-anchor="end" class="sub">工具调用示意</text>
+<text x="60" y="144" font-size="54" font-weight="700">四种模型，<tspan fill="#97f6dc">同一套 Codex 工具</tspan></text>
+<g stroke="url(#wire)" fill="none" stroke-width="3.5">
+ <path d="M328 226H365C430 226 393 347 471 347H635"/>
+ <path d="M328 307H375C420 307 411 347 471 347H635"/>
+ <path d="M328 388H375C420 388 411 347 471 347H635"/>
+ <path d="M328 469H365C430 469 393 347 471 347H635"/>
+</g>
+<path d="M545 347H626" stroke="#9aecd9" stroke-width="3.5"/><path d="m614 337 13 10-13 10" stroke="#9aecd9" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<g fill="#192f45" stroke="#3b526c" stroke-width="1.6">
+ <rect x="64" y="193" width="264" height="66" rx="16"/><rect x="64" y="274" width="264" height="66" rx="16"/>
+ <rect x="64" y="355" width="264" height="66" rx="16"/><rect x="64" y="436" width="264" height="66" rx="16"/>
+</g>
+<g class="name">
+ <text x="134" y="236">DeepSeek</text><text x="134" y="317">GLM</text>
+ <text x="134" y="398">Gemini</text><text x="134" y="479">GPT</text>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+ <path d="M85 223q8 10 16 0t16 0m-32 10q8 10 16 0t16 0" stroke="#80b3ff"/>
+ <path d="m86 295 14 12-14 12m15-24 14 12-14 12" stroke="#c1a7ff"/>
+ <path d="M101 370Q103 386 119 388Q103 390 101 406Q99 390 83 388Q99 386 101 370" fill="#8bc9ff" stroke="#8bc9ff" stroke-width="1.2"/>
+ <path d="m101 453 14 8v16l-14 8-14-8v-16zM87 461l14 8 14-8m-14 8v16" stroke="#82edc8" stroke-width="3"/>
+</g>
+<g fill="#9ef4df"><circle cx="328" cy="226" r="5"/><circle cx="328" cy="307" r="5"/><circle cx="328" cy="388" r="5"/><circle cx="328" cy="469" r="5"/></g>
+<g transform="translate(496 347)">
+ <circle r="69" fill="none" stroke="#81efd9" stroke-opacity=".32" stroke-width="2" stroke-dasharray="3 7"/>
+ <rect x="-51" y="-51" width="102" height="102" rx="29" fill="url(#button)"/>
+ <path d="m-24-15 16 15-16 15M1 16h23" fill="none" stroke="#0c3745" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="496" y="446" text-anchor="middle" font-size="24" font-weight="600" style="fill:#b8ffea">Codex</text>
+<g transform="translate(646 187)">
+ <rect width="570" height="319" rx="20" fill="#0a1425" stroke="#405575" stroke-width="2"/>
+ <path d="M1 54h568M1 206h568" stroke="#2a405c" stroke-width="2"/>
+ <circle cx="25" cy="27" r="5.5" fill="#fe9d9c"/><circle cx="44" cy="27" r="5.5" fill="#f5cd80"/><circle cx="63" cy="27" r="5.5" fill="#83ddbc"/>
+ <text x="285" y="35" text-anchor="middle" class="code" style="fill:#dce7fa">auth.ts</text>
+ <text x="546" y="35" text-anchor="end" class="code"><tspan fill="#83ebbd">+1 </tspan><tspan fill="#ffacae">−1</tspan></text>
+ <path d="M1 97h568v34H1z" fill="#442133"/><path d="M1 131h568v34H1z" fill="#0e3736"/>
+ <g class="code">
+  <text x="23" y="89" style="fill:#8a9fbf">24</text><text x="88" y="89"><tspan fill="#d8acff">if</tspan> (session.expired) {</text>
+  <text x="24" y="122" style="fill:#ffb5b5">25 −</text><text x="116" y="122" style="fill:#ffc0c0">redirect('/login')</text>
+  <text x="24" y="156" style="fill:#8df0cc">25 +</text><text x="116" y="156" style="fill:#afffe2">redirectOnce('/login')</text>
+  <text x="23" y="190" style="fill:#8a9fbf">26</text><text x="88" y="190">}</text>
+  <text x="24" y="249"><tspan fill="#94efda">$</tspan> npm test -- auth</text>
+ </g>
+ <path d="m26 282 6 6 13-15" class="icon"/>
+ <text x="58" y="292" font-size="23" style="fill:#94efda">会话过期时，只跳转一次</text>
+</g>
+<g class="icon">
+ <g transform="translate(96 563)"><circle cx="0" cy="-5" r="10"/><path d="m8 3 10 10"/></g>
+ <g transform="translate(394 560)"><path d="m-12 14 3-11 18-18 8 8-18 18zM3-9l8 8"/></g>
+ <g transform="translate(695 561)"><path d="m-13-10 10 10-10 10M3 10h14"/></g>
+ <g transform="translate(994 561)"><circle r="14"/><path d="m-7 0 5 5 9-10"/></g>
+</g>
+<g font-size="25" font-weight="550">
+ <text x="132" y="570">检索代码</text><text x="432" y="570">修改文件</text>
+ <text x="732" y="570">执行命令</text><text x="1032" y="570">读取结果</text>
+</g>
+<path d="M311 548v26m300-26v26m300-26v26" stroke="#49627b" stroke-width="2"/>
+</svg>
