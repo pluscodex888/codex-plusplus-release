@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="510" viewBox="0 0 1280 510" role="img" aria-labelledby="title desc">
+<title id="title">用 Codex Computer Use 操作桌面应用</title>
+<desc id="desc">桌面操作示意。Gemini 或 Grok 读取授权窗口，在应用设置中选择简体中文，再检查菜单是否已切换。需要本机启用 Computer Use 并授予对应权限。</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f3ff"/><stop offset="1" stop-color="#e6f6ff"/></linearGradient>
+ <linearGradient id="desktop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7b4fb"/><stop offset=".5" stop-color="#9bbffa"/><stop offset="1" stop-color="#92e5e0"/></linearGradient>
+ <clipPath id="screen"><rect x="625" y="42" width="605" height="426" rx="24"/></clipPath>
+ <style>
+  text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#132944}
+  .label{font-weight:650;font-size:26px}
+  .body{font-size:22px;fill:#455d7a}
+  .app{font-size:21px;fill:#2b435f}
+  .num{font-size:21px;fill:#fff;font-weight:bold;text-anchor:middle}
+ </style>
+</defs>
+<rect x="1" y="1" width="1278" height="508" rx="28" fill="url(#bg)" stroke="#d7def6" stroke-width="2"/>
+<g transform="translate(62 53)" stroke="#5643b6" stroke-width="3.2" fill="none" stroke-linecap="round">
+ <rect x="0" y="-12" width="31" height="22" rx="4"/><path d="M15 10v6M7 16h16"/>
+</g>
+<text x="111" y="62" font-size="24" font-weight="650" style="fill:#5543b4">Codex Computer Use</text>
+<text x="59" y="131" font-size="45" font-weight="700">让模型动手操作桌面</text>
+<path d="M84 205V392" stroke="#b7b9eb" stroke-width="3" stroke-dasharray="5 6"/>
+<g fill="#584dc5"><circle cx="84" cy="198" r="22"/><circle cx="84" cy="297" r="22"/><circle cx="84" cy="396" r="22"/></g>
+<g><text x="84" y="205" class="num">1</text><text x="84" y="304" class="num">2</text><text x="84" y="403" class="num">3</text></g>
+<text x="128" y="205" class="label">查看界面</text>
+<text x="128" y="242" class="body">在已授权的应用窗口中找到语言选项。</text>
+<text x="128" y="304" class="label">点击选择</text>
+<text x="128" y="341" class="body">打开下拉菜单，选择“简体中文”。</text>
+<text x="128" y="403" class="label">核对结果</text>
+<text x="128" y="440" class="body">重新读取界面，确认菜单已显示中文。</text>
+<g clip-path="url(#screen)">
+ <rect x="625" y="42" width="605" height="426" fill="url(#desktop)"/>
+ <path d="M588 340Q922 470 1210-50L1305 510H575Z" fill="#c5f3ff" opacity=".34"/>
+ <path d="M933 504Q1008 244 1248 176L1254 500Z" fill="#5a8ce6" opacity=".21"/>
+ <rect x="677" y="102" width="502" height="306" rx="16" fill="#234895" opacity=".13"/>
+ <rect x="677" y="93" width="502" height="306" rx="16" fill="#fff"/>
+ <path d="M677 148H1179" stroke="#e5e9f2" stroke-width="2"/>
+ <text x="702" y="130" font-size="23" font-weight="650">设置</text>
+ <g stroke="#6a7790" stroke-width="2.2" stroke-linecap="round" fill="none">
+  <path d="M1040 121h15M1139 114l14 14m-14 0 14-14"/><rect x="1090" y="114" width="14" height="14" rx="1"/>
+ </g>
+ <text x="702" y="200" class="app">显示语言</text>
+ <rect x="855" y="165" width="294" height="52" rx="9" stroke="#5c52c3" stroke-width="2.5" fill="#fff"/>
+ <text x="875" y="199" class="app">简体中文</text>
+ <path d="m1109 196 8-8 8 8" stroke="#5c52c3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <text x="702" y="269" class="app">外观</text><text x="702" y="337" class="app">通知</text>
+ <rect x="854" y="230" width="297" height="144" rx="12" fill="#101b54" opacity=".08"/>
+ <rect x="855" y="225" width="294" height="144" rx="12" fill="#fff" stroke="#d4dcee" stroke-width="1.5"/>
+ <rect x="861" y="276" width="282" height="43" rx="7" fill="#ebeaff"/>
+ <text x="875" y="260" class="app">English</text><text x="875" y="305" class="app" style="fill:#4f42b5;font-weight:650">简体中文</text>
+ <text x="875" y="350" class="app">繁體中文</text>
+ <path d="m1101 296 7 7 13-14" stroke="#594bc2" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <circle cx="1029" cy="299" r="27" stroke="#7d70db" stroke-opacity=".43" stroke-width="2" fill="#9088fc" fill-opacity=".14"/>
+ <path d="m1026 293 7 58 13-14 13 24 13-7-13-24 20-2z" fill="#122748" stroke="white" stroke-width="4.5" stroke-linejoin="round"/>
+ <rect x="655" y="419" width="135" height="34" rx="17" fill="#122852" fill-opacity=".82"/>
+ <text x="722" y="443" text-anchor="middle" font-size="19" style="fill:#fff">操作示意</text>
+</g>
+</svg>

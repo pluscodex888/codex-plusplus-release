@@ -1,14 +1,26 @@
 # Codex 汉化增强版｜Windows 桌面汉化与多模型工具链
 
+**DeepSeek、智谱 GLM、Gemini、Grok、GPT 均已适配 Codex 工具链。** 除了读写代码、运行测试，还能通过 **Codex Computer Use** 操作已授权的桌面应用。
+
 **换模型，接着做。** 在同一条 Codex 会话里，用 GPT 定位问题，换 DeepSeek 改代码，让 GLM 补测试，再切回 GPT 复核。即使长对话已经压缩，也能沿用之前的任务摘要，不用从头交代需求。
 
 [下载 Windows 安装包](https://github.com/pluscodex888/codex-plusplus-release/releases/latest) · [桌面前端源码](https://github.com/pluscodex888/codex-plusplus-release/tree/frontend) · [服务器助手](https://github.com/pluscodex888/codex-plusplus-release/tree/server-assistant) · [New API](https://github.com/pluscodex888/codex-plusplus-release/tree/new-api) · [CPA](https://github.com/pluscodex888/codex-plusplus-release/tree/cpa)
 
-## DeepSeek、GLM、Gemini、GPT 共用 Codex 工具链
+## DeepSeek、GLM、Gemini、Grok、GPT 共用 Codex 工具链
 
-在熟悉的中文界面里选择模型，就能让它检索项目代码、修改文件、执行命令，再根据工具返回的结果继续排查。换模型后，仍然沿用这套操作方式。
+选用 **Gemini 或 Grok** 时，也能让模型在当前项目里搜索代码、修改文件、执行命令，并根据工具返回的报错继续排查。比如，先让 Gemini 找出登录失效后触发跳转的代码，再让 Grok 修改逻辑、运行测试并检查结果。
 
-![四种模型通过 Codex 工具链检索代码、修改文件、执行命令和读取测试结果的示意图](assets/codex-model-toolchain.svg)
+![DeepSeek、GLM、Gemini、Grok、GPT 共用 Codex 开发工具和 Computer Use 的示意图](assets/codex-model-toolchain.svg)
+
+## Codex Computer Use · 直接操作桌面应用
+
+在支持的接入渠道上，**Gemini 和 Grok 也可以调用 Codex Computer Use**。模型能查看已授权的应用窗口，点击控件、输入文字，再读取界面确认操作结果。
+
+> 打开应用设置，把显示语言切换成简体中文。切换后再看一下菜单，确认设置已经生效。
+
+![Codex Computer Use 操作示意图，模型查看设置窗口、选择简体中文，再核对菜单显示](assets/codex-computer-use.svg)
+
+使用前需在本机启用 Computer Use，并授予对应应用的访问权限。需要确认的操作仍由你决定。
 
 ## GPT 与国产模型双向切换，保留已压缩的上下文
 
@@ -82,7 +94,7 @@ GitHub Release 中面向用户的是预编译正式发布资产，配套校验�
 <details>
 <summary>关键词</summary>
 
-Windows 版 Codex Desktop 汉化、Codex 简体中文语言包、Codex 中文菜单、ChatGPT 汉化、国产模型接入、DeepSeek、GLM、Gemini、GPT、千问、工具调用、跨模型切换、通用上下文压缩、API 登录、多账号切换。
+Windows 版 Codex Desktop 汉化、Codex 简体中文语言包、Codex 中文菜单、ChatGPT 汉化、国产模型接入、DeepSeek、GLM、Gemini、Grok、GPT、千问、Codex Computer Use、电脑操作、工具调用、跨模型切换、通用上下文压缩、API 登录、多账号切换。
 
 </details>
 

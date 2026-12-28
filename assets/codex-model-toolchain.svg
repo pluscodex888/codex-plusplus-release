@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" role="img" aria-labelledby="title desc">
-<title id="title">DeepSeek、GLM、Gemini、GPT 共用 Codex 开发工具</title>
-<desc id="desc">工具调用示意。四个模型接入同一套代码检索、文件修改、命令执行和测试工具。示例展示修复重复跳转的代码差异和测试结果。</desc>
+<title id="title">DeepSeek、GLM、Gemini、Grok、GPT 共用 Codex 开发工具</title>
+<desc id="desc">工具调用示意。五个模型接入同一套代码检索、文件修改、命令执行和测试工具。示例展示修复重复跳转的代码差异和测试结果。</desc>
 <defs>
   <linearGradient id="back" x1="0" y1="1" x2="1" y2="0">
     <stop stop-color="#0c1e2b"/><stop offset=".57" stop-color="#101c33"/><stop offset="1" stop-color="#192849"/>
@@ -24,29 +24,37 @@
  <text x="46" y="20" style="fill:#9af3de;font-size:23px;font-weight:650;letter-spacing:1px">Codex 汉化增强版</text>
 </g>
 <text x="1216" y="64" text-anchor="end" class="sub">工具调用示意</text>
-<text x="60" y="144" font-size="54" font-weight="700">四种模型，<tspan fill="#97f6dc">同一套 Codex 工具</tspan></text>
+<text x="60" y="144" font-size="54" font-weight="700">五种模型，<tspan fill="#97f6dc">同一套 Codex 工具</tspan></text>
 <g stroke="url(#wire)" fill="none" stroke-width="3.5">
- <path d="M328 226H365C430 226 393 347 471 347H635"/>
- <path d="M328 307H375C420 307 411 347 471 347H635"/>
- <path d="M328 388H375C420 388 411 347 471 347H635"/>
- <path d="M328 469H365C430 469 393 347 471 347H635"/>
+ <path d="M328 215H365C430 215 393 347 471 347H635"/>
+ <path d="M328 281H375C420 281 411 347 471 347H635"/>
+ <path d="M328 413H375C420 413 411 347 471 347H635"/>
+ <path d="M328 479H365C430 479 393 347 471 347H635"/>
 </g>
+<path d="M328 347H465" fill="none" stroke="#86e4d5" stroke-width="3.5"/>
 <path d="M545 347H626" stroke="#9aecd9" stroke-width="3.5"/><path d="m614 337 13 10-13 10" stroke="#9aecd9" stroke-width="4" stroke-linejoin="round" fill="none"/>
 <g fill="#192f45" stroke="#3b526c" stroke-width="1.6">
- <rect x="64" y="193" width="264" height="66" rx="16"/><rect x="64" y="274" width="264" height="66" rx="16"/>
- <rect x="64" y="355" width="264" height="66" rx="16"/><rect x="64" y="436" width="264" height="66" rx="16"/>
+ <rect x="64" y="187" width="264" height="56" rx="14"/>
+ <rect x="64" y="253" width="264" height="56" rx="14"/>
+ <rect x="64" y="319" width="264" height="56" rx="14"/>
+ <rect x="64" y="385" width="264" height="56" rx="14"/>
+ <rect x="64" y="451" width="264" height="56" rx="14"/>
 </g>
 <g class="name">
- <text x="134" y="236">DeepSeek</text><text x="134" y="317">GLM</text>
- <text x="134" y="398">Gemini</text><text x="134" y="479">GPT</text>
+ <text x="134" y="225">DeepSeek</text>
+ <text x="134" y="291">GLM</text>
+ <text x="134" y="357">Gemini</text>
+ <text x="134" y="423">Grok</text>
+ <text x="134" y="489">GPT</text>
 </g>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
- <path d="M85 223q8 10 16 0t16 0m-32 10q8 10 16 0t16 0" stroke="#80b3ff"/>
- <path d="m86 295 14 12-14 12m15-24 14 12-14 12" stroke="#c1a7ff"/>
- <path d="M101 370Q103 386 119 388Q103 390 101 406Q99 390 83 388Q99 386 101 370" fill="#8bc9ff" stroke="#8bc9ff" stroke-width="1.2"/>
- <path d="m101 453 14 8v16l-14 8-14-8v-16zM87 461l14 8 14-8m-14 8v16" stroke="#82edc8" stroke-width="3"/>
+ <path d="M85 211q8 10 16 0t16 0m-32 10q8 10 16 0t16 0" stroke="#80b3ff"/>
+ <path d="m86 269 14 12-14 12m15-24 14 12-14 12" stroke="#c1a7ff"/>
+ <path d="M101 329Q103 345 119 347Q103 349 101 365Q99 349 83 347Q99 345 101 329" fill="#8bc9ff" stroke="#8bc9ff" stroke-width="1.2"/>
+ <path d="M115 408a15 15 0 0 1-20 19M87 418a15 15 0 0 1 20-19M85 429l32-32" stroke="#f4f6ff" stroke-width="3.2"/>
+ <path d="m101 463 14 8v16l-14 8-14-8v-16zM87 471l14 8 14-8m-14 8v16" stroke="#82edc8" stroke-width="3"/>
 </g>
-<g fill="#9ef4df"><circle cx="328" cy="226" r="5"/><circle cx="328" cy="307" r="5"/><circle cx="328" cy="388" r="5"/><circle cx="328" cy="469" r="5"/></g>
+<g fill="#9ef4df"><circle cx="328" cy="215" r="5"/><circle cx="328" cy="281" r="5"/><circle cx="328" cy="347" r="5"/><circle cx="328" cy="413" r="5"/><circle cx="328" cy="479" r="5"/></g>
 <g transform="translate(496 347)">
  <circle r="69" fill="none" stroke="#81efd9" stroke-opacity=".32" stroke-width="2" stroke-dasharray="3 7"/>
  <rect x="-51" y="-51" width="102" height="102" rx="29" fill="url(#button)"/>
@@ -71,14 +79,16 @@
  <text x="58" y="292" font-size="23" style="fill:#94efda">会话过期时，只跳转一次</text>
 </g>
 <g class="icon">
- <g transform="translate(96 563)"><circle cx="0" cy="-5" r="10"/><path d="m8 3 10 10"/></g>
- <g transform="translate(394 560)"><path d="m-12 14 3-11 18-18 8 8-18 18zM3-9l8 8"/></g>
- <g transform="translate(695 561)"><path d="m-13-10 10 10-10 10M3 10h14"/></g>
- <g transform="translate(994 561)"><circle r="14"/><path d="m-7 0 5 5 9-10"/></g>
+ <g transform="translate(90 563)"><circle cx="0" cy="-5" r="10"/><path d="m8 3 10 10"/></g>
+ <g transform="translate(320 560)"><path d="m-12 14 3-11 18-18 8 8-18 18zM3-9l8 8"/></g>
+ <g transform="translate(551 561)"><path d="m-13-10 10 10-10 10M3 10h14"/></g>
+ <g transform="translate(783 561)"><circle r="14"/><path d="m-7 0 5 5 9-10"/></g>
+ <g transform="translate(1014 560)"><rect x="-16" y="-13" width="32" height="23" rx="4"/><path d="M0 10v6m-8 0H8"/></g>
 </g>
-<g font-size="25" font-weight="550">
- <text x="132" y="570">检索代码</text><text x="432" y="570">修改文件</text>
- <text x="732" y="570">执行命令</text><text x="1032" y="570">读取结果</text>
+<g font-size="24" font-weight="550">
+ <text x="122" y="570">检索代码</text><text x="352" y="570">修改文件</text>
+ <text x="584" y="570">执行命令</text><text x="816" y="570">读取结果</text>
+ <text x="1047" y="570">Computer Use</text>
 </g>
-<path d="M311 548v26m300-26v26m300-26v26" stroke="#49627b" stroke-width="2"/>
+<path d="M261 548v26m231-26v26m231-26v26m231-26v26" stroke="#49627b" stroke-width="2"/>
 </svg>
