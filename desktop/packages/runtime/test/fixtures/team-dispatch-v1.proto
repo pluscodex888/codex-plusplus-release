@@ -1,0 +1,17 @@
+syntax = "proto3";
+message TeamDispatchControlRequest {
+  uint32 protocol_version = 1;
+  string action = 2; // watch, status, ack
+  string run_id = 3;
+  string dispatch_id = 4;
+  string task_id = 5;
+  string session_id = 6;
+  string workspace_epoch = 7;
+  int64 run_version = 8;
+  int64 worker_epoch = 9;
+  int64 task_revision = 10;
+  int64 after_event_id = 11;
+  uint32 limit = 12;
+  string ack_id = 13;
+  int64 observed_event_id = 14;
+}

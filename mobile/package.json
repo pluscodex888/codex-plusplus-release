@@ -1,0 +1,9 @@
+{
+  "name": "team-mobile-modules",
+  "private": true,
+  "workspaces": [
+    "packages/protocol",
+    "apps/host",
+    "apps/mobile"
+  ]
+}

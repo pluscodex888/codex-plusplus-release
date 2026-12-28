@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.cache/
+.env
+.env.*
+!.env.example
+.npmrc
+*.log
+*.db
+*.sqlite*
+*.pem
+*.key
+*.p12
+*.pfx
+*.exe

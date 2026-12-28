@@ -1,0 +1,1014 @@
+{
+  "schema": "team-visual-decision-wire-golden/v1",
+  "description": "Exact UTF-8 JSON wire vectors. Parse raw with duplicate-key, Unicode and safe-integer checks before the named strict request/response schema; valid cases retain every value exactly. Shape validation alone does not authenticate owner/route, enforce live nonce consumption, sign or approve.",
+  "cases": [
+    {
+      "name": "prepare_decision-request",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"decision\":\"approve\"}"
+    },
+    {
+      "name": "prepare_decision-response",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "prepare_decision-request-forbids-ownerKey",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"decision\":\"approve\",\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "prepare_decision-response-forbids-ownerKey",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\",\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "prepare_decision-request-forbids-deviceSignature",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"decision\":\"approve\",\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "prepare_decision-response-forbids-deviceSignature",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\",\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "prepare_decision-request-forbids-decision_raw",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"decision\":\"approve\",\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "prepare_decision-response-forbids-decision_raw",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\",\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "decide-request",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-response",
+      "action": "team.visual_review.decide",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-recorded/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":false,\"current_scope_version\":1,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"accessibility\"],\"state\":\"approved\"}]}}"
+    },
+    {
+      "name": "decide-request-forbids-ownerKey",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "decide-response-forbids-ownerKey",
+      "action": "team.visual_review.decide",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-recorded/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":false,\"current_scope_version\":1,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"accessibility\"],\"state\":\"approved\"}]},\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "decide-request-forbids-deviceSignature",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "decide-response-forbids-deviceSignature",
+      "action": "team.visual_review.decide",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-recorded/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":false,\"current_scope_version\":1,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"accessibility\"],\"state\":\"approved\"}]},\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "decide-request-forbids-decision_raw",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "decide-response-forbids-decision_raw",
+      "action": "team.visual_review.decide",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-recorded/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":false,\"current_scope_version\":1,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"accessibility\"],\"state\":\"approved\"}]},\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "decision_get-request",
+      "action": "team.visual_review.decision_get",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"decisionId\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"}"
+    },
+    {
+      "name": "decision_get-response",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "decision_get-request-forbids-ownerKey",
+      "action": "team.visual_review.decision_get",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"decisionId\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "decision_get-response-forbids-ownerKey",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]},\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "decision_get-request-forbids-deviceSignature",
+      "action": "team.visual_review.decision_get",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"decisionId\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "decision_get-response-forbids-deviceSignature",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]},\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "decision_get-request-forbids-decision_raw",
+      "action": "team.visual_review.decision_get",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"decisionId\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "decision_get-response-forbids-decision_raw",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]},\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "decision_lookup-request",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\"}"
+    },
+    {
+      "name": "decision_lookup-response",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-lookup/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"outcome\":\"recorded\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "decision_lookup-request-forbids-ownerKey",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "decision_lookup-response-forbids-ownerKey",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-lookup/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"outcome\":\"recorded\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]},\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "decision_lookup-request-forbids-deviceSignature",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "decision_lookup-response-forbids-deviceSignature",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-lookup/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"outcome\":\"recorded\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]},\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "decision_lookup-request-forbids-decision_raw",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "decision_lookup-response-forbids-decision_raw",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-lookup/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"outcome\":\"recorded\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]},\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "prepare_revoke-request",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"decisionId\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\"]}"
+    },
+    {
+      "name": "prepare_revoke-response",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "prepare_revoke-request-forbids-ownerKey",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"decisionId\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\"],\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "prepare_revoke-response-forbids-ownerKey",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]},\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "prepare_revoke-request-forbids-deviceSignature",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"decisionId\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\"],\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "prepare_revoke-response-forbids-deviceSignature",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]},\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "prepare_revoke-request-forbids-decision_raw",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"decisionId\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\"],\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "prepare_revoke-response-forbids-decision_raw",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]},\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "revoke-request",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-response",
+      "action": "team.visual_review.revoke",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-recorded/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":2,\"decision\":\"revoke\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":false,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"revoked\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"accessibility\"],\"state\":\"revoked\"}]}}"
+    },
+    {
+      "name": "revoke-request-forbids-ownerKey",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "revoke-response-forbids-ownerKey",
+      "action": "team.visual_review.revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-recorded/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":2,\"decision\":\"revoke\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":false,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"revoked\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"accessibility\"],\"state\":\"revoked\"}]},\"ownerKey\":\"injected\"}"
+    },
+    {
+      "name": "revoke-request-forbids-deviceSignature",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "revoke-response-forbids-deviceSignature",
+      "action": "team.visual_review.revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-recorded/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":2,\"decision\":\"revoke\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":false,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"revoked\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"accessibility\"],\"state\":\"revoked\"}]},\"deviceSignature\":\"injected\"}"
+    },
+    {
+      "name": "revoke-request-forbids-decision_raw",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "revoke-response-forbids-decision_raw",
+      "action": "team.visual_review.revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-recorded/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":2,\"decision\":\"revoke\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":false,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"revoked\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"accessibility\"],\"state\":\"revoked\"}]},\"decision_raw\":\"injected\"}"
+    },
+    {
+      "name": "reject-prepare-request",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"decision\":\"reject\"}"
+    },
+    {
+      "name": "reject-ready-without-receipt",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"reject\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":null}"
+    },
+    {
+      "name": "approve-ready-missing-receipt",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":null}"
+    },
+    {
+      "name": "reject-ready-forged-receipt",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"reject\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "reject-write-no-display-receipt-input",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"暂不采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"reject\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "client-cannot-inject-display-receipt",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "prepare_decision-lease-one-ms",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000000001,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "prepare_decision-lease-over-sixty-seconds",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060001,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "prepare_decision-lease-zero",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000000000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "prepare_decision-lease-backwards",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1699999999999,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "prepare_decision-duplicate-state",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "prepare_revoke-lease-one-ms",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000000001,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "prepare_revoke-lease-over-sixty-seconds",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060001,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "prepare_revoke-lease-zero",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000000000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "prepare_revoke-lease-backwards",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1699999999999,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "prepare_revoke-duplicate-state",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\",\"checkout\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "prepare-revoke-duplicate-request-state",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"projectId\":\"11111111111111111111111111111111\",\"decisionId\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout\"]}"
+    },
+    {
+      "name": "prepare-decision-duplicate-requirement",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"design\",\"design\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "prepare-decision-max-states",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"state-0\",\"state-1\",\"state-2\",\"state-3\",\"state-4\",\"state-5\",\"state-6\",\"state-7\",\"state-8\",\"state-9\",\"state-10\",\"state-11\",\"state-12\",\"state-13\",\"state-14\",\"state-15\",\"state-16\",\"state-17\",\"state-18\",\"state-19\",\"state-20\",\"state-21\",\"state-22\",\"state-23\",\"state-24\",\"state-25\",\"state-26\",\"state-27\",\"state-28\",\"state-29\",\"state-30\",\"state-31\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "prepare-decision-too-many-states",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"state-0\",\"state-1\",\"state-2\",\"state-3\",\"state-4\",\"state-5\",\"state-6\",\"state-7\",\"state-8\",\"state-9\",\"state-10\",\"state-11\",\"state-12\",\"state-13\",\"state-14\",\"state-15\",\"state-16\",\"state-17\",\"state-18\",\"state-19\",\"state-20\",\"state-21\",\"state-22\",\"state-23\",\"state-24\",\"state-25\",\"state-26\",\"state-27\",\"state-28\",\"state-29\",\"state-30\",\"state-31\",\"state-32\"],\"requirementIds\":[\"design\",\"accessibility\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "prepare-decision-max-requirements",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"requirement-0\",\"requirement-1\",\"requirement-2\",\"requirement-3\",\"requirement-4\",\"requirement-5\",\"requirement-6\",\"requirement-7\",\"requirement-8\",\"requirement-9\",\"requirement-10\",\"requirement-11\",\"requirement-12\",\"requirement-13\",\"requirement-14\",\"requirement-15\",\"requirement-16\",\"requirement-17\",\"requirement-18\",\"requirement-19\",\"requirement-20\",\"requirement-21\",\"requirement-22\",\"requirement-23\",\"requirement-24\",\"requirement-25\",\"requirement-26\",\"requirement-27\",\"requirement-28\",\"requirement-29\",\"requirement-30\",\"requirement-31\",\"requirement-32\",\"requirement-33\",\"requirement-34\",\"requirement-35\",\"requirement-36\",\"requirement-37\",\"requirement-38\",\"requirement-39\",\"requirement-40\",\"requirement-41\",\"requirement-42\",\"requirement-43\",\"requirement-44\",\"requirement-45\",\"requirement-46\",\"requirement-47\",\"requirement-48\",\"requirement-49\",\"requirement-50\",\"requirement-51\",\"requirement-52\",\"requirement-53\",\"requirement-54\",\"requirement-55\",\"requirement-56\",\"requirement-57\",\"requirement-58\",\"requirement-59\",\"requirement-60\",\"requirement-61\",\"requirement-62\",\"requirement-63\",\"requirement-64\",\"requirement-65\",\"requirement-66\",\"requirement-67\",\"requirement-68\",\"requirement-69\",\"requirement-70\",\"requirement-71\",\"requirement-72\",\"requirement-73\",\"requirement-74\",\"requirement-75\",\"requirement-76\",\"requirement-77\",\"requirement-78\",\"requirement-79\",\"requirement-80\",\"requirement-81\",\"requirement-82\",\"requirement-83\",\"requirement-84\",\"requirement-85\",\"requirement-86\",\"requirement-87\",\"requirement-88\",\"requirement-89\",\"requirement-90\",\"requirement-91\",\"requirement-92\",\"requirement-93\",\"requirement-94\",\"requirement-95\",\"requirement-96\",\"requirement-97\",\"requirement-98\",\"requirement-99\",\"requirement-100\",\"requirement-101\",\"requirement-102\",\"requirement-103\",\"requirement-104\",\"requirement-105\",\"requirement-106\",\"requirement-107\",\"requirement-108\",\"requirement-109\",\"requirement-110\",\"requirement-111\",\"requirement-112\",\"requirement-113\",\"requirement-114\",\"requirement-115\",\"requirement-116\",\"requirement-117\",\"requirement-118\",\"requirement-119\",\"requirement-120\",\"requirement-121\",\"requirement-122\",\"requirement-123\",\"requirement-124\",\"requirement-125\",\"requirement-126\",\"requirement-127\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "prepare-decision-too-many-requirements",
+      "action": "team.visual_review.prepare_decision",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"projectId\":\"11111111111111111111111111111111\",\"candidateId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceRunId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"challengeId\":\"cccccccccccccccccccccccccccccccc\",\"challengeDigest\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"manifestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"galleryDigest\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"requirementIds\":[\"requirement-0\",\"requirement-1\",\"requirement-2\",\"requirement-3\",\"requirement-4\",\"requirement-5\",\"requirement-6\",\"requirement-7\",\"requirement-8\",\"requirement-9\",\"requirement-10\",\"requirement-11\",\"requirement-12\",\"requirement-13\",\"requirement-14\",\"requirement-15\",\"requirement-16\",\"requirement-17\",\"requirement-18\",\"requirement-19\",\"requirement-20\",\"requirement-21\",\"requirement-22\",\"requirement-23\",\"requirement-24\",\"requirement-25\",\"requirement-26\",\"requirement-27\",\"requirement-28\",\"requirement-29\",\"requirement-30\",\"requirement-31\",\"requirement-32\",\"requirement-33\",\"requirement-34\",\"requirement-35\",\"requirement-36\",\"requirement-37\",\"requirement-38\",\"requirement-39\",\"requirement-40\",\"requirement-41\",\"requirement-42\",\"requirement-43\",\"requirement-44\",\"requirement-45\",\"requirement-46\",\"requirement-47\",\"requirement-48\",\"requirement-49\",\"requirement-50\",\"requirement-51\",\"requirement-52\",\"requirement-53\",\"requirement-54\",\"requirement-55\",\"requirement-56\",\"requirement-57\",\"requirement-58\",\"requirement-59\",\"requirement-60\",\"requirement-61\",\"requirement-62\",\"requirement-63\",\"requirement-64\",\"requirement-65\",\"requirement-66\",\"requirement-67\",\"requirement-68\",\"requirement-69\",\"requirement-70\",\"requirement-71\",\"requirement-72\",\"requirement-73\",\"requirement-74\",\"requirement-75\",\"requirement-76\",\"requirement-77\",\"requirement-78\",\"requirement-79\",\"requirement-80\",\"requirement-81\",\"requirement-82\",\"requirement-83\",\"requirement-84\",\"requirement-85\",\"requirement-86\",\"requirement-87\",\"requirement-88\",\"requirement-89\",\"requirement-90\",\"requirement-91\",\"requirement-92\",\"requirement-93\",\"requirement-94\",\"requirement-95\",\"requirement-96\",\"requirement-97\",\"requirement-98\",\"requirement-99\",\"requirement-100\",\"requirement-101\",\"requirement-102\",\"requirement-103\",\"requirement-104\",\"requirement-105\",\"requirement-106\",\"requirement-107\",\"requirement-108\",\"requirement-109\",\"requirement-110\",\"requirement-111\",\"requirement-112\",\"requirement-113\",\"requirement-114\",\"requirement-115\",\"requirement-116\",\"requirement-117\",\"requirement-118\",\"requirement-119\",\"requirement-120\",\"requirement-121\",\"requirement-122\",\"requirement-123\",\"requirement-124\",\"requirement-125\",\"requirement-126\",\"requirement-127\",\"requirement-128\"],\"expectedDecisionVersion\":0,\"displayReceiptId\":\"dddddddddddddddddddddddddddddddd\"}"
+    },
+    {
+      "name": "decide-text-ascii-at-4096",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-multibyte-at-4096",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图x\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-emoji-at-4096",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-ascii-over-4096",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-multibyte-over-4096",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-emoji-over-4096",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-whitespace-only",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\" \\t\\r\\n \",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-embedded-nul",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"a\\u0000b\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-lone-high-surrogate",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"\\ud800\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-lone-low-surrogate",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"\\udc00\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-reversed-surrogates",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"\\udc00\\ud800\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-literal-spacing-and-newlines",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"  采用\\n此版 😀\\r\\n\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-tap-numeric-string",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":\"1700000002000\",\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-foreground-zero",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":0,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-tap-exponent-spelling",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1.700000002e12,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-duplicate-decoded-json-key",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"\\u0064ecision\":\"reject\",\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-ascii-at-4096",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-multibyte-at-4096",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图x\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-emoji-at-4096",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-ascii-over-4096",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-multibyte-over-4096",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-emoji-over-4096",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-whitespace-only",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\" \\t\\r\\n \",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-embedded-nul",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"a\\u0000b\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-lone-high-surrogate",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"\\ud800\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-lone-low-surrogate",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"\\udc00\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-reversed-surrogates",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"\\udc00\\ud800\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-literal-spacing-and-newlines",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": true,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"  采用\\n此版 😀\\r\\n\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-tap-numeric-string",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":\"1700000002000\",\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-foreground-zero",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":0,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-tap-exponent-spelling",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1.700000002e12,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-duplicate-decoded-json-key",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"确认采用这版设计\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "historical-approve-new-reject-projection",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "historical-approve-new-revoke-projection",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"revoked\"}]}}"
+    },
+    {
+      "name": "reject-current-projection-reordered-state-ids",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"},{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"}]}}"
+    },
+    {
+      "name": "duplicate-history-state",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "duplicate-current-state",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"}]}}"
+    },
+    {
+      "name": "missing-current-state",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"}]}}"
+    },
+    {
+      "name": "extra-current-state",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"},{\"state_id\":\"extra\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"}]}}"
+    },
+    {
+      "name": "wrong-current-state",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"not-in-record\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "current-version-before-history",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":0,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "projected-version-after-current",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":3,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "same-record-id-wrong-decision",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"revoked\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "same-record-id-wrong-candidate",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "same-record-id-wrong-version",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "historical-duplicate-requirement",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"design\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "projected-duplicate-requirement",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\",\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "injected-record-owner",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}],\"ownerKey\":\"forged\"}}"
+    },
+    {
+      "name": "injected-state-signature",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\",\"deviceSignature\":\"forged\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "injected-approved-boolean",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}],\"approved\":true}}"
+    },
+    {
+      "name": "revoke-only-original-still-current-target",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "revoke-cannot-select-replaced-state",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout.loading\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "revoke-cannot-select-mixed-current-replaced",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\",\"checkout.loading\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "revoke-cannot-select-unknown-state",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"unknown\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "revoke-expected-version-must-be-current",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":1,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "revoke-cannot-target-rejection",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":1,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"reject\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":false,\"current_scope_version\":1,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"rejected\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"accessibility\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "revoke-cannot-target-revocation",
+      "action": "team.visual_review.prepare_revoke",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-revoke-ready/v1\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\",\"issuedAtMs\":1700000000000,\"expiresAtMs\":1700000060000,\"projectId\":\"11111111111111111111111111111111\",\"stateIds\":[\"checkout\"],\"expectedDecisionVersion\":2,\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":2,\"decision\":\"revoke\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":false,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"revoked\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"accessibility\"],\"state\":\"revoked\"}]}}"
+    },
+    {
+      "name": "lookup-not-found-is-null",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "response",
+      "valid": true,
+      "raw": "{\"schema\":\"team-visual-decision-lookup/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"outcome\":\"not_found\",\"record\":null}"
+    },
+    {
+      "name": "lookup-not-found-cannot-carry-record",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-lookup/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"outcome\":\"not_found\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":1,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":2,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "lookup-recorded-cannot-be-null",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-lookup/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"outcome\":\"recorded\",\"record\":null}"
+    },
+    {
+      "name": "lookup-error-is-not-not-found",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-lookup/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"outcome\":\"error\",\"record\":null}"
+    },
+    {
+      "name": "lookup-not-found-cannot-claim-recorded",
+      "action": "team.visual_review.decision_lookup",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-lookup/v1\",\"projectId\":\"11111111111111111111111111111111\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"outcome\":\"not_found\",\"record\":null,\"recorded\":true}"
+    },
+    {
+      "name": "decide-text-control-backspace",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"a\\bb\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-control-escape",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"a\\u001bb\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-control-delete",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"ab\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-control-c1-next-line",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"ab\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "decide-text-control-c1-last",
+      "action": "team.visual_review.decide",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"projectId\":\"11111111111111111111111111111111\",\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"ab\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"reviewSessionId\":\"33333333-3333-4333-8333-333333333333\",\"presentationId\":\"44444444-4444-4444-8444-444444444444\",\"displayGeneration\":1,\"decision\":\"approve\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-control-backspace",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"a\\bb\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-control-escape",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"a\\u001bb\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-control-delete",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"ab\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-control-c1-next-line",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"ab\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "revoke-text-control-c1-last",
+      "action": "team.visual_review.revoke",
+      "direction": "request",
+      "valid": false,
+      "raw": "{\"expectedRuntimeInstanceId\":\"11111111-1111-4111-8111-111111111111\",\"expectedAppServerInstanceId\":\"22222222-2222-4222-8222-222222222222\",\"threadId\":\"thread-visual\",\"commandId\":\"66666666-6666-4666-8666-666666666666\",\"eventId\":\"77777777-7777-4777-8777-777777777777\",\"inputText\":\"ab\",\"tapAtMs\":1700000002000,\"foregroundGeneration\":3,\"projectId\":\"11111111111111111111111111111111\",\"actionNonce\":\"55555555-5555-4555-8555-555555555555\"}"
+    },
+    {
+      "name": "new-decision-id-version-same-as-history",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":2,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":3,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    },
+    {
+      "name": "new-decision-id-version-older-than-history",
+      "action": "team.visual_review.decision_get",
+      "direction": "response",
+      "valid": false,
+      "raw": "{\"schema\":\"team-visual-decision-read/v1\",\"projectId\":\"11111111111111111111111111111111\",\"record\":{\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"scope_id\":\"ffffffffffffffffffffffffffffffff\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"recorded_version\":2,\"decision\":\"approve\",\"state_ids\":[\"checkout\",\"checkout.loading\"],\"requirement_ids\":[\"design\",\"accessibility\"],\"request_raw_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"created_at_ms\":1700000001000,\"replayed\":true,\"current_scope_version\":3,\"effective_states\":[{\"state_id\":\"checkout\",\"page_id\":\"checkout\",\"candidate_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"decision_id\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"decision_version\":2,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"design\"],\"state\":\"approved\"},{\"state_id\":\"checkout.loading\",\"page_id\":\"checkout\",\"candidate_id\":\"33333333333333333333333333333333\",\"decision_id\":\"22222222222222222222222222222222\",\"decision_version\":1,\"manifest_digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state_inputs_digest\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"requirement_ids\":[\"replacement-input\"],\"state\":\"rejected\"}]}}"
+    }
+  ]
+}

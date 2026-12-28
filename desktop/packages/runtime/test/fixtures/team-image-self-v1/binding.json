@@ -1,0 +1,34 @@
+{
+  "schema": "team-image-self-binding/v1",
+  "mode": "self",
+  "operation_id": "88888888888888888888888888888888",
+  "operation_key": "8888888888888888888888888888888888888888888888888888888888888888",
+  "project_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "run_id": "11111111111111111111111111111111",
+  "task_id": "22222222222222222222222222222222",
+  "grant_id": "77777777777777777777777777777777",
+  "client_instance_id": "fixture-self-client",
+  "workspace_id": "fixture-self-workspace",
+  "workspace_epoch": "fixture-workspace-epoch",
+  "plan_version": 1,
+  "worker_epoch": 1,
+  "input_snapshot_id": "33333333333333333333333333333333",
+  "bundle_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "policy_digest": "d32742ef48b1f4a10deb5330d2f118f3619902cbe0572818c89ba3f04b4f27d3",
+  "spec_sha256": "abf435322a76bad4a0d9d593139ea4adb8ffac7462f104204806c93b5296ab8c",
+  "artifacts": [
+    {
+      "asset_id": "slice",
+      "path": "assets/slice.png",
+      "sha256": "a7c0b186e91599a9d260b1430833baacc36ba51d1f78a1f897ed9ba2f5c112c6",
+      "evidence_ref": "operation:99999999999999999999999999999999",
+      "producer": {
+        "kind": "crop_operation",
+        "task_id": "22222222222222222222222222222222",
+        "operation_id": "99999999999999999999999999999999",
+        "grant_id": "77777777777777777777777777777777",
+        "result_digest": "98e7730e03652f0c436f614956476672aca026b1d1fdb47698c0019346ab6bc3"
+      }
+    }
+  ]
+}

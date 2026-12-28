@@ -1,0 +1,37 @@
+{
+  "schema": "team-image-self-policy/v1",
+  "authority": "delegated_plan",
+  "mode": "self",
+  "run_id": "11111111111111111111111111111111",
+  "task_id": "22222222222222222222222222222222",
+  "plan_version": 1,
+  "workspace_epoch": "fixture-workspace-epoch",
+  "input_snapshot_id": "33333333333333333333333333333333",
+  "spec_origin": {
+    "input_key": "asset_specification",
+    "input_ref": "file:docs/image-checks.json",
+    "context_receipt_id": "33333333333333333333333333333333"
+  },
+  "spec": {
+    "path": "docs/image-checks.json",
+    "sha256": "abf435322a76bad4a0d9d593139ea4adb8ffac7462f104204806c93b5296ab8c",
+    "body": "{\n  \"schema\": \"team-image-verification-spec/v1\",\n  \"asset_list\": [\n    {\n      \"asset_id\": \"slice\",\n      \"path\": \"assets/slice.png\"\n    }\n  ],\n  \"checks\": [\n    {\n      \"check_id\": \"slice-dimensions\",\n      \"asset_id\": \"slice\",\n      \"kind\": \"dimensions\",\n      \"expected\": {\n        \"width\": 3,\n        \"height\": 2\n      }\n    },\n    {\n      \"check_id\": \"slice-mime\",\n      \"asset_id\": \"slice\",\n      \"kind\": \"mime\",\n      \"expected\": {\n        \"mime_type\": \"image/png\"\n      }\n    },\n    {\n      \"check_id\": \"slice-max_bytes\",\n      \"asset_id\": \"slice\",\n      \"kind\": \"max_bytes\",\n      \"expected\": {\n        \"max_bytes\": 87\n      }\n    },\n    {\n      \"check_id\": \"slice-alpha\",\n      \"asset_id\": \"slice\",\n      \"kind\": \"alpha\",\n      \"expected\": {\n        \"mode\": \"has_transparency\"\n      }\n    }\n  ],\n  \"coverage\": [\n    {\n      \"acceptance_id\": \"slice-machine-rules\",\n      \"kind\": \"machine_image_v1\",\n      \"check_ids\": [\n        \"slice-dimensions\",\n        \"slice-mime\",\n        \"slice-max_bytes\",\n        \"slice-alpha\"\n      ]\n    }\n  ]\n}\n"
+  },
+  "machine_rules": [
+    {
+      "acceptance_id": "slice-machine-rules",
+      "kind": "machine_image_v1",
+      "spec_ref": "file:docs/image-checks.json",
+      "spec_sha256": "abf435322a76bad4a0d9d593139ea4adb8ffac7462f104204806c93b5296ab8c",
+      "check_ids": [
+        "slice-dimensions",
+        "slice-mime",
+        "slice-max_bytes",
+        "slice-alpha"
+      ]
+    }
+  ],
+  "coverage_ids": [
+    "slice-machine-rules"
+  ]
+}

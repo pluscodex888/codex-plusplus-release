@@ -1,0 +1,127 @@
+syntax = "proto3";
+
+package terminal.control.v1;
+
+option go_package = "answergata/proto/terminal/control/v1;terminalcontrolv1";
+
+enum PeerKind {
+  PEER_KIND_UNSPECIFIED = 0;
+  PEER_KIND_DESKTOP_BRIDGE = 1;
+  PEER_KIND_MOBILE_WS = 2;
+}
+
+enum FrameKind {
+  FRAME_KIND_UNSPECIFIED = 0;
+  FRAME_KIND_OPEN = 1;
+  FRAME_KIND_BYTES = 2;
+  FRAME_KIND_CLOSE = 3;
+  FRAME_KIND_ACK = 4;
+}
+
+message RawTunnelFrame {
+  string gateway_instance_id = 1;
+  uint64 tunnel_generation = 2;
+  string peer_id = 3;
+  PeerKind peer_kind = 4;
+  uint64 peer_sequence = 5;
+  uint64 connection_epoch = 6;
+  FrameKind frame_kind = 7;
+  bytes opaque_bytes = 8;
+  uint32 close_code = 9;
+  string edge_ticket = 10;
+}
+
+message CreateMobileEdgeTicketRequest {
+  string answer_control_ticket = 1;
+}
+
+message CreateMobileEdgeTicketResponse {
+  string edge_ticket = 1;
+  int64 expires_at_ms = 2;
+}
+
+message ConsumeMobileEdgeTicketRequest {
+  string edge_ticket = 1;
+}
+
+message ConsumeMobileEdgeTicketResponse {
+  string owner_user_id = 1;
+  string device_id = 2;
+  string ownership_revision = 3;
+  int64 authorization_expires_at_ms = 4;
+}
+
+enum RouteKind {
+  ROUTE_KIND_UNSPECIFIED = 0;
+  ROUTE_KIND_ATTACH = 1;
+  ROUTE_KIND_HEARTBEAT = 2;
+  ROUTE_KIND_DATA = 3;
+  ROUTE_KIND_ACK = 4;
+  ROUTE_KIND_CLOSE = 5;
+}
+
+// DesktopControlStateV1 is desktop-owned evidence. The desktop Host sends it
+// only on its control-channel ATTACH and every HEARTBEAT. terminal-control
+// validates it strictly and never accepts the same fields from a mobile peer.
+message DesktopControlStateV1 {
+  uint32 schema_version = 1;
+  string local_control_policy_revision = 2;
+  uint64 control_state_sequence = 3;
+  bool accepts_mobile_control = 4;
+  bool host_ready = 5;
+  bool runtime_ready = 6;
+  bool audit_ready = 7;
+  string host_generation_id = 8;
+  string resource_fingerprint = 9;
+}
+
+// AuthoritativeControlStatusV1 is terminal-control-owned. It is returned only
+// in desktop ATTACH/HEARTBEAT acknowledgements and is also projected through
+// the authenticated presence API. Desktop and mobile inputs must leave it
+// unset.
+message AuthoritativeControlStatusV1 {
+  uint32 schema_version = 1;
+  bool bridge_online = 2;
+  bool control_channel_online = 3;
+  bool accepts_mobile_control = 4;
+  bool host_ready = 5;
+  bool runtime_ready = 6;
+  bool remotely_controllable = 7;
+  int64 last_seen_at_ms = 8;
+  string local_control_policy_revision = 9;
+  uint64 control_state_sequence = 10;
+  uint64 observation_sequence = 11;
+  int64 observed_at_ms = 12;
+  int64 valid_until_ms = 13;
+  string host_generation_id = 14;
+}
+
+message RouteEnvelopeV1 {
+  uint32 schema_version = 1;
+  RouteKind kind = 2;
+  string route_id = 3;
+  string device_id = 4;
+  string answer_control_ticket = 5;
+  uint64 connection_epoch = 6;
+  uint64 sequence = 7;
+  bytes opaque_payload = 8;
+  // Fields 9..15 are terminal-control-owned routing metadata. Gateways and
+  // desktop Bridges still transport the message as opaque method-60 bytes.
+  string ownership_revision = 9;
+  string credential_version = 10;
+  int64 authorization_expires_at_ms = 11;
+  string mobile_client_instance_id = 12;
+  string route_connection_id = 13;
+  string authorization_profile = 14;
+  string desktop_bind_id = 15;
+  DesktopControlStateV1 desktop_control_state = 16;
+  AuthoritativeControlStatusV1 authoritative_control_status = 17;
+}
+
+service TerminalControlGateway {
+  rpc Connect(stream RawTunnelFrame) returns (stream RawTunnelFrame);
+  rpc CreateMobileEdgeTicket(CreateMobileEdgeTicketRequest)
+      returns (CreateMobileEdgeTicketResponse);
+  rpc ConsumeMobileEdgeTicket(ConsumeMobileEdgeTicketRequest)
+      returns (ConsumeMobileEdgeTicketResponse);
+}

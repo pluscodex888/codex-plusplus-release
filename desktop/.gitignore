@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+.npmrc
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.tsbuildinfo
+.DS_Store

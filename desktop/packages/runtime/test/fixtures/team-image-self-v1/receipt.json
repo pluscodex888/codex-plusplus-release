@@ -1,0 +1,8 @@
+{
+  "schema": "team-image-self-receipt/v1",
+  "operation_id": "88888888888888888888888888888888",
+  "operation_key": "8888888888888888888888888888888888888888888888888888888888888888",
+  "binding_digest": "f9823caac1a8a70404bba8dec71d8131376cdda41374e0b19a392a6e7e36a42e",
+  "result_digest": "023fbaecaeef934b68cd3a0c5f81030b4956cf31b1979f414a2a23ff6d0234ca",
+  "state": "completed"
+}

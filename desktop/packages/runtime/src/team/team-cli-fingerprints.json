@@ -1,0 +1,16 @@
+[
+  {
+    "fingerprintId": "chatgpt-26.911.7940",
+    "cliVersion": "0.155.0-alpha.2.6",
+    "executableSha256": "be793ab45adbcbd9fa716df04cb6bc68eb9e353c6e6af20886af45c11abc2413",
+    "executableBytes": 307153200,
+    "stdioArgs": ["--stdio"]
+  },
+  {
+    "fingerprintId": "chatgpt-26.1007.9446",
+    "cliVersion": "0.162.0-alpha.17.2",
+    "executableSha256": "e98c516f1c8935789aabe9122ee7e05ec4c3efd1ba6acf179242e031c495b99e",
+    "executableBytes": 334121776,
+    "stdioArgs": ["--listen", "stdio://"]
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "success": true,
+  "facts": {
+    "schema": "team-image-self-verification/v1",
+    "operation_id": "88888888888888888888888888888888",
+    "binding_digest": "f9823caac1a8a70404bba8dec71d8131376cdda41374e0b19a392a6e7e36a42e",
+    "policy_digest": "d32742ef48b1f4a10deb5330d2f118f3619902cbe0572818c89ba3f04b4f27d3",
+    "spec_path": "docs/image-checks.json",
+    "spec_sha256": "abf435322a76bad4a0d9d593139ea4adb8ffac7462f104204806c93b5296ab8c",
+    "coverage_ids": [
+      "slice-machine-rules"
+    ],
+    "files": [
+      {
+        "asset_id": "slice",
+        "path": "assets/slice.png",
+        "status": "pass",
+        "reason_code": "ok",
+        "observed": {
+          "path": "assets/slice.png",
+          "sha256": "a7c0b186e91599a9d260b1430833baacc36ba51d1f78a1f897ed9ba2f5c112c6",
+          "mime_type": "image/png",
+          "size_bytes": 87,
+          "width": 3,
+          "height": 2,
+          "has_transparency": true,
+          "alpha_min": 127,
+          "alpha_max": 255,
+          "color_space": "unknown"
+        }
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "slice-dimensions",
+        "asset_id": "slice",
+        "kind": "dimensions",
+        "expected": {
+          "width": 3,
+          "height": 2
+        },
+        "actual": {
+          "width": 3,
+          "height": 2
+        },
+        "status": "pass",
+        "reason_code": "ok"
+      },
+      {
+        "check_id": "slice-mime",
+        "asset_id": "slice",
+        "kind": "mime",
+        "expected": {
+          "mime_type": "image/png"
+        },
+        "actual": {
+          "mime_type": "image/png"
+        },
+        "status": "pass",
+        "reason_code": "ok"
+      },
+      {
+        "check_id": "slice-max_bytes",
+        "asset_id": "slice",
+        "kind": "max_bytes",
+        "expected": {
+          "max_bytes": 87
+        },
+        "actual": {
+          "max_bytes": 87
+        },
+        "status": "pass",
+        "reason_code": "ok"
+      },
+      {
+        "check_id": "slice-alpha",
+        "asset_id": "slice",
+        "kind": "alpha",
+        "expected": {
+          "mode": "has_transparency"
+        },
+        "actual": {
+          "mode": "has_transparency"
+        },
+        "status": "pass",
+        "reason_code": "ok"
+      }
+    ],
+    "status": "pass"
+  }
+}

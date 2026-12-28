@@ -1,0 +1,291 @@
+[
+  {
+    "name": "empty_scope_null_lists",
+    "request": {
+      "candidate": {
+        "schema_version": 1,
+        "state": "candidate",
+        "project_id": "0123456789abcdef0123456789abcdef",
+        "blueprint_id": "blueprint-1",
+        "revision": 7,
+        "digest": "",
+        "scope_digest": "",
+        "boundaries": [
+          {
+            "boundary_id": "api",
+            "name": "前后台接口😀",
+            "surfaces": [
+              "web",
+              "server"
+            ],
+            "scope": "文字与层级一致"
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "develop",
+            "goal": "实现原始需求",
+            "dependencies": null,
+            "execution_owner": "main_program",
+            "acceptance_owner": "test",
+            "input_refs": [
+              "context:requirements"
+            ],
+            "output_refs": [
+              "proposal:src"
+            ],
+            "interface_contract": "共享API契约",
+            "acceptance_ids": [
+              "accept-1"
+            ],
+            "write_scope": [],
+            "next_action": "开始实现"
+          }
+        ],
+        "risks": null,
+        "known_unknowns": null,
+        "budget_estimate": "先核报价",
+        "next_action": "由助手确认边界后推进"
+      }
+    },
+    "result": {
+      "schema_version": 1,
+      "decomposition_baseline": {
+        "schema_version": 1,
+        "state": "candidate",
+        "project_id": "0123456789abcdef0123456789abcdef",
+        "blueprint_id": "blueprint-1",
+        "revision": 7,
+        "digest": "d75291a34c753f999ad513b2e4eb929c1d0c9c0e547ff20b6142a384191a3793",
+        "boundaries": [
+          {
+            "boundary_id": "api",
+            "name": "前后台接口😀",
+            "surfaces": [
+              "web",
+              "server"
+            ],
+            "scope": "文字与层级一致"
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "develop",
+            "goal": "实现原始需求",
+            "dependencies": null,
+            "execution_owner": "main_program",
+            "acceptance_owner": "test",
+            "input_refs": [
+              "context:requirements"
+            ],
+            "output_refs": [
+              "proposal:src"
+            ],
+            "interface_contract": "共享API契约",
+            "acceptance_ids": [
+              "accept-1"
+            ],
+            "write_scope": [],
+            "next_action": "开始实现"
+          }
+        ],
+        "risks": null,
+        "known_unknowns": null,
+        "budget_estimate": "先核报价",
+        "next_action": "由助手确认边界后推进"
+      }
+    }
+  },
+  {
+    "name": "absent_scope_null_lists",
+    "request": {
+      "candidate": {
+        "schema_version": 1,
+        "state": "candidate",
+        "project_id": "0123456789abcdef0123456789abcdef",
+        "blueprint_id": "blueprint-1",
+        "revision": 7,
+        "digest": "",
+        "boundaries": [
+          {
+            "boundary_id": "api",
+            "name": "前后台接口😀",
+            "surfaces": [
+              "web",
+              "server"
+            ],
+            "scope": "文字与层级一致"
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "develop",
+            "goal": "实现原始需求",
+            "dependencies": null,
+            "execution_owner": "main_program",
+            "acceptance_owner": "test",
+            "input_refs": [
+              "context:requirements"
+            ],
+            "output_refs": [
+              "proposal:src"
+            ],
+            "interface_contract": "共享API契约",
+            "acceptance_ids": [
+              "accept-1"
+            ],
+            "write_scope": [],
+            "next_action": "开始实现"
+          }
+        ],
+        "risks": null,
+        "known_unknowns": null,
+        "budget_estimate": "先核报价",
+        "next_action": "由助手确认边界后推进"
+      }
+    },
+    "result": {
+      "schema_version": 1,
+      "decomposition_baseline": {
+        "schema_version": 1,
+        "state": "candidate",
+        "project_id": "0123456789abcdef0123456789abcdef",
+        "blueprint_id": "blueprint-1",
+        "revision": 7,
+        "digest": "d75291a34c753f999ad513b2e4eb929c1d0c9c0e547ff20b6142a384191a3793",
+        "boundaries": [
+          {
+            "boundary_id": "api",
+            "name": "前后台接口😀",
+            "surfaces": [
+              "web",
+              "server"
+            ],
+            "scope": "文字与层级一致"
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "develop",
+            "goal": "实现原始需求",
+            "dependencies": null,
+            "execution_owner": "main_program",
+            "acceptance_owner": "test",
+            "input_refs": [
+              "context:requirements"
+            ],
+            "output_refs": [
+              "proposal:src"
+            ],
+            "interface_contract": "共享API契约",
+            "acceptance_ids": [
+              "accept-1"
+            ],
+            "write_scope": [],
+            "next_action": "开始实现"
+          }
+        ],
+        "risks": null,
+        "known_unknowns": null,
+        "budget_estimate": "先核报价",
+        "next_action": "由助手确认边界后推进"
+      }
+    }
+  },
+  {
+    "name": "absent_scope_empty_lists",
+    "request": {
+      "candidate": {
+        "schema_version": 1,
+        "state": "candidate",
+        "project_id": "0123456789abcdef0123456789abcdef",
+        "blueprint_id": "blueprint-1",
+        "revision": 7,
+        "digest": "",
+        "boundaries": [
+          {
+            "boundary_id": "api",
+            "name": "前后台接口😀",
+            "surfaces": [
+              "web",
+              "server"
+            ],
+            "scope": "文字与层级一致"
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "develop",
+            "goal": "实现原始需求",
+            "dependencies": [],
+            "execution_owner": "main_program",
+            "acceptance_owner": "test",
+            "input_refs": [
+              "context:requirements"
+            ],
+            "output_refs": [
+              "proposal:src"
+            ],
+            "interface_contract": "共享API契约",
+            "acceptance_ids": [
+              "accept-1"
+            ],
+            "write_scope": [],
+            "next_action": "开始实现"
+          }
+        ],
+        "risks": [],
+        "known_unknowns": [],
+        "budget_estimate": "先核报价",
+        "next_action": "由助手确认边界后推进"
+      }
+    },
+    "result": {
+      "schema_version": 1,
+      "decomposition_baseline": {
+        "schema_version": 1,
+        "state": "candidate",
+        "project_id": "0123456789abcdef0123456789abcdef",
+        "blueprint_id": "blueprint-1",
+        "revision": 7,
+        "digest": "3c830d73b624cbcd4c0f9314223daf5d9eccdb06ae724f1d18a9677ebd354e7e",
+        "boundaries": [
+          {
+            "boundary_id": "api",
+            "name": "前后台接口😀",
+            "surfaces": [
+              "web",
+              "server"
+            ],
+            "scope": "文字与层级一致"
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "develop",
+            "goal": "实现原始需求",
+            "dependencies": [],
+            "execution_owner": "main_program",
+            "acceptance_owner": "test",
+            "input_refs": [
+              "context:requirements"
+            ],
+            "output_refs": [
+              "proposal:src"
+            ],
+            "interface_contract": "共享API契约",
+            "acceptance_ids": [
+              "accept-1"
+            ],
+            "write_scope": [],
+            "next_action": "开始实现"
+          }
+        ],
+        "risks": [],
+        "known_unknowns": [],
+        "budget_estimate": "先核报价",
+        "next_action": "由助手确认边界后推进"
+      }
+    }
+  }
+]
