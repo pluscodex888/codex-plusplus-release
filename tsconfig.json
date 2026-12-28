@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "strict": true,
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ],
+    "rootDir": "service-isolation",
+    "outDir": "dist",
+    "noEmitOnError": true
+  },
+  "include": [
+    "service-isolation/**/*.ts"
+  ],
+  "exclude": [
+    "**/*.test.ts",
+    "**/test-http-auth.ts"
+  ]
+}

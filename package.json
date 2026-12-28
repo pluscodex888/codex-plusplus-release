@@ -1,0 +1,21 @@
+{
+  "name": "codex-hanhua-server-assistant",
+  "version": "1.0.0",
+  "description": "Codex 汉化增强版服务器助手，基于本机 app-server 的 HTTP 和 SSE 服务",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node scripts/test.mjs",
+    "start": "node dist/src/isolated-service-main.js"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "22.19.17"
+  }
+}
