@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "types": [
+      "node"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@codex-plusplus/sdk": [
+        "packages/sdk/src/index.ts"
+      ]
+    },
+    "noEmit": true
+  },
+  "include": [
+    "packages/runtime/src/**/*.ts",
+    "packages/sdk/src/**/*.ts"
+  ]
+}
